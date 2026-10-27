@@ -1,11 +1,14 @@
 package tn.esprit.autoloc.web.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.ReservationService;
 
 import java.util.List;
+
+@Tag(name = "Véhicules", description = "Gestion des véhicules")
 
 @RestController
 @RequestMapping("/reservations")
