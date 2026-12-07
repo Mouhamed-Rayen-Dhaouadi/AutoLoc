@@ -76,4 +76,12 @@ public class VehiculeService implements ICrudService<Vehicule, Long> {
         journalisationService.info("Suppression du véhicule id={}", id);
         vehiculeRepository.deleteById(id);
     }
+
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.findByAgence_IdAgence(idAgence);
+    }
+
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
 }

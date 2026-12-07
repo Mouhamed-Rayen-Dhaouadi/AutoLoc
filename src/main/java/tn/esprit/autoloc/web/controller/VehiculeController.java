@@ -50,4 +50,15 @@ public class VehiculeController {
         vehiculeService.remove(id);
     }
 
+    @Operation(summary = "Lister les véhicules d'une agence")
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @Operation(summary = "Compter les véhicules par agence")
+    @GetMapping("/count-by-agence")
+    public List<Object[]> countByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
 }

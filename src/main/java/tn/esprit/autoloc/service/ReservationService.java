@@ -38,4 +38,12 @@ public class ReservationService implements ICrudService<Reservation, Long> {
     public void remove(Long id) {
         reservationRepository.deleteById(id);
     }
+
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.findByClient_IdClient(idClient);
+    }
+
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
+    }
 }
