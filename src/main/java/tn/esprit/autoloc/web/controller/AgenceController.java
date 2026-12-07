@@ -23,7 +23,7 @@ public class AgenceController {
 
     @GetMapping("/{id}")
     public Agence getOne(@PathVariable Long id) { return agenceService.retrieve(id); }
-    @Operation(summary = "AJouter agence ", description = "ajoute agence")
+    @Operation(summary = "Ajouter agence ", description = "ajoute agence")
 
     @PostMapping
     public Agence create(@RequestBody Agence a) { return agenceService.add(a); }
