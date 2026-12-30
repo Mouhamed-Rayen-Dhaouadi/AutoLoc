@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Vehicule;
@@ -46,7 +47,7 @@ public class VehiculeService implements ICrudService<Vehicule, Long> {
     public Vehicule retrieve(Long id) {
         journalisationService.info("Récupération du véhicule id={}", id);
         return vehiculeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Véhicule introuvable : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule", id));
     }
 
     /**
@@ -78,7 +79,7 @@ public class VehiculeService implements ICrudService<Vehicule, Long> {
     }
 
     public List<Vehicule> getVehiculesByAgence(Long idAgence) {
-        return vehiculeRepository.findByAgence_IdAgence(idAgence);
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
     }
 
     public List<Object[]> countVehiculesByAgence() {

@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
@@ -21,7 +22,7 @@ public class ClientService implements ICrudService<Client, Long> {
     @Override
     public Client retrieve(Long id) {
         return clientRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Client introuvable : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Client", id));
     }
 
     @Override

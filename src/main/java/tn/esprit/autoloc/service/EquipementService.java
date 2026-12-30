@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Equipement;
@@ -21,7 +22,7 @@ public class EquipementService implements ICrudService<Equipement, Long> {
     @Override
     public Equipement retrieve(Long id) {
         return equipementRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Équipement introuvable : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Équipement", id));
     }
 
     @Override

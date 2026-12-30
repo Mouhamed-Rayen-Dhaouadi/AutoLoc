@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.service;
 
-import jakarta.persistence.EntityNotFoundException;
+import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,7 +27,7 @@ public class GestionService {
     @Transactional
     public Employe desaffecterEmploye(Long idEmploye) {
         Employe e = employeRepo.findById(idEmploye)
-                .orElseThrow(() -> new EntityNotFoundException("Employé introuvable : " + idEmploye));
+                .orElseThrow(() -> new ResourceNotFoundException("Employé", idEmploye));
         e.setAgence(null);
         return employeRepo.save(e);
     }
@@ -35,9 +35,9 @@ public class GestionService {
     @Transactional
     public Employe affecterEmploye(Long idEmploye, Long idAgence) {
         Employe e = employeRepo.findById(idEmploye)
-                .orElseThrow(() -> new EntityNotFoundException("Employé introuvable : " + idEmploye));
+                .orElseThrow(() -> new ResourceNotFoundException("Employé", idEmploye));
         Agence a = agenceRepo.findById(idAgence)
-                .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + idAgence));
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", idAgence));
 
         // Règle métier : une seule agence à la fois
         if (e.getAgence() != null) {
@@ -54,9 +54,9 @@ public class GestionService {
     @Transactional
     public Vehicule affecterVehicule(Long idVehicule, Long idAgence) {
         Vehicule v = vehiculeRepo.findById(idVehicule)
-                .orElseThrow(() -> new EntityNotFoundException("Véhicule introuvable : " + idVehicule));
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule", idVehicule));
         Agence a = agenceRepo.findById(idAgence)
-                .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + idAgence));
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", idAgence));
         v.setAgence(a);
         return vehiculeRepo.save(v);
     }
@@ -66,9 +66,9 @@ public class GestionService {
     @Transactional
     public Vehicule affecterEquipement(Long idVehicule, Long idEquipement) {
         Vehicule v = vehiculeRepo.findById(idVehicule)
-                .orElseThrow(() -> new EntityNotFoundException("Véhicule introuvable : " + idVehicule));
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule", idVehicule));
         Equipement eq = equipementRepo.findById(idEquipement)
-                .orElseThrow(() -> new EntityNotFoundException("Équipement introuvable : " + idEquipement));
+                .orElseThrow(() -> new ResourceNotFoundException("Équipement", idEquipement));
 
         v.getEquipements().add(eq);   // Set : pas de doublon
         eq.getVehicules().add(v);     // cohérence côté inverse
@@ -78,9 +78,9 @@ public class GestionService {
     @Transactional
     public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement) {
         Vehicule v = vehiculeRepo.findById(idVehicule)
-                .orElseThrow(() -> new EntityNotFoundException(" Introuvable : " + idVehicule));
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule", idVehicule));
         Equipement eq = equipementRepo.findById(idEquipement)
-                .orElseThrow(() -> new EntityNotFoundException("Équipement introuvable : " + idEquipement));
+                .orElseThrow(() -> new ResourceNotFoundException("Équipement", idEquipement));
 
         v.getEquipements().remove(eq);
         eq.getVehicules().remove(v);

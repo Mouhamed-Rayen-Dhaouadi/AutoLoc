@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Maintenance;
@@ -21,7 +22,7 @@ public class MaintenanceService implements ICrudService<Maintenance, Long> {
     @Override
     public Maintenance retrieve(Long id) {
         return maintenanceRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Maintenance introuvable : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", id));
     }
 
     @Override

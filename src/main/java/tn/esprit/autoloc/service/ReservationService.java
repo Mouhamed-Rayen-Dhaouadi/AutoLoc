@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
@@ -21,7 +22,7 @@ public class ReservationService implements ICrudService<Reservation, Long> {
     @Override
     public Reservation retrieve(Long id) {
         return reservationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Réservation introuvable : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Réservation", id));
     }
 
     @Override
@@ -40,7 +41,7 @@ public class ReservationService implements ICrudService<Reservation, Long> {
     }
 
     public List<Reservation> getReservationsByClient(Long idClient) {
-        return reservationRepository.findByClient_IdClient(idClient);
+        return reservationRepository.getReservationsByClient(idClient);
     }
 
     public List<Object[]> countReservationsByClient() {

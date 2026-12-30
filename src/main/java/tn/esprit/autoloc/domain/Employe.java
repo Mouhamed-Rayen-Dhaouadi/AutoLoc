@@ -26,7 +26,9 @@ public class Employe {
     @Column(nullable = false, length = 20)
     private RoleEmploye role;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "id_agence", nullable = false)
+    // optional = true : un employé peut être sans agence (pendant une mutation),
+    // sinon GestionService.desaffecterEmploye() (agence = null) est refusé par Hibernate et MySQL
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_agence")
     private Agence agence;
 }

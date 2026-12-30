@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Paiement;
@@ -21,7 +22,7 @@ public class PaiementService implements ICrudService<Paiement, Long> {
     @Override
     public Paiement retrieve(Long id) {
         return paiementRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Paiement introuvable : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Paiement", id));
     }
 
     @Override

@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
@@ -21,7 +22,7 @@ public class AgenceService implements ICrudService<Agence, Long> {
     @Override
     public Agence retrieve(Long id) {
         return agenceRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Agence introuvable : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", id));
     }
 
     @Override
