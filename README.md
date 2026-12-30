@@ -16,7 +16,9 @@ The goal was to practise SOLID principles and design patterns on a real domain.
 | **Factory** | `factory` | Creates PDF or Excel invoices without tying the caller to a class. |
 | **Interface segregation** | `service/isp` | Reading, changing, notifying and reporting on vehicles are separate contracts. |
 | **DTO and mapper** | `web/dto`, `web/mapper` | The employee API does not expose the database entity. |
-| **Global error handler** | `web/exception` | Errors are handled in one place. |
+| **Global error handler** | `web/exception` | Errors are handled in one place: 400 for invalid data, 404 for a missing id, 409 for a broken business rule. |
+| **Aspects (AOP)** | `config` | Logging, timing (slow above 1000 ms) and error tracing for every service method, without touching the services. |
+| **Scheduled tasks** | `scheduler` | At midnight, ended rentals free their vehicle. At 8:00, contracts ending within two days are logged. |
 
 ### Pricing rules
 
@@ -32,6 +34,11 @@ The goal was to practise SOLID principles and design patterns on a real domain.
 Each resource has the same five operations: list, read one, create, update and delete.
 
 `/agences` `/vehicules` `/clients` `/reservations` `/contrats` `/paiements` `/maintenances` `/equipements` `/employes`
+
+Two more groups:
+
+- `/gestion` assigns an employee or a vehicle to an agency, and adds or removes vehicle equipment.
+- `/recherches` exposes the derived-query searches (by brand, category, price, dates, sorted).
 
 Example, the price of vehicle 1 for ten days at the long-term rate:
 
@@ -49,4 +56,4 @@ You need Java 17 and MySQL on port 3306. Set your own database user and password
 
 The API starts on `http://localhost:8081`, with its documentation at `/swagger-ui/index.html`. The database is created on the first start.
 
-Run the tests with `./mvnw test`.
+Run the tests with `./mvnw test`. They use an in-memory H2 database, so MySQL is not needed.
